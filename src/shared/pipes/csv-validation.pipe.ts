@@ -59,8 +59,7 @@ export class CsvValidationPipe implements PipeTransform {
       }
 
       // Try ASCII
-      const asciiContent = buffer.toString('ascii');
-      if (this.isAscii(asciiContent)) {
+      if (this.isAscii(buffer)) {
         return 'ASCII';
       }
 
@@ -79,8 +78,12 @@ export class CsvValidationPipe implements PipeTransform {
     }
   }
 
-  private isAscii(content: string): boolean {
-    return /^[\x00-\x7F]*$/.test(content);
+  private isAscii(buffer: Buffer): boolean {
+    return buffer.every(
+      byte =>
+        byte <= 0x7e &&
+        (byte >= 0x20 || byte === 0x09 || byte === 0x0a || byte === 0x0d)
+    );
   }
 
   private decodeCsvContent(buffer: Buffer, encoding: string): string {
