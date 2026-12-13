@@ -1,6 +1,5 @@
 import { PipeTransform, Injectable, BadRequestException } from '@nestjs/common';
 import * as iconv from 'iconv-lite';
-import { ALLOWED_ENCODINGS } from '../constants';
 import { SchemaValidator } from 'src/modules/validation/validators/schema-validator';
 import { CsvDataType, CsvSchema } from '../interfaces/csv-schema.interface';
 import Papa from 'papaparse';
