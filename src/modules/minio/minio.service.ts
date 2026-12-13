@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Client } from 'minio';
 import { EnvConfig } from '../../config/env.config';
-import { Readable } from 'stream';
 
 @Injectable()
 export class MinioService {
