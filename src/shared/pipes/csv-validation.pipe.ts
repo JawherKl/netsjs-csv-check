@@ -9,7 +9,7 @@ export class CsvValidationPipe implements PipeTransform {
   constructor(private readonly schemaValidator: SchemaValidator) {}
 
   async transform(value: any) {
-    if (!value || !value.buffer) {
+    if (!value?.buffer) {
       throw new BadRequestException('Invalid CSV data');
     }
 
