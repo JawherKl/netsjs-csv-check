@@ -52,7 +52,6 @@ export class CsvValidationPipe implements PipeTransform {
   private async detectEncoding(buffer: Buffer): Promise<string> {
     try {
       // Try UTF-8 first
-      const utf8Content = buffer.toString('utf8');
       if (this.isValidUtf8(buffer)) {
         return 'UTF-8';
       }
