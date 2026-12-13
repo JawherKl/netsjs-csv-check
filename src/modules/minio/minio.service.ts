@@ -4,7 +4,7 @@ import { EnvConfig } from '../../config/env.config';
 
 @Injectable()
 export class MinioService {
-  private minioClient: Client;
+  private readonly minioClient: Client;
 
   constructor(private envConfig: EnvConfig) {
     this.minioClient = new Client({
