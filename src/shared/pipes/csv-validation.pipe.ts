@@ -6,7 +6,7 @@ import Papa from 'papaparse';
 
 @Injectable()
 export class CsvValidationPipe implements PipeTransform {
-  constructor(private schemaValidator: SchemaValidator) {}
+  constructor(private readonly schemaValidator: SchemaValidator) {}
 
   async transform(value: any) {
     if (!value || !value.buffer) {
