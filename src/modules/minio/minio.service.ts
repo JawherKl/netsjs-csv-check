@@ -6,7 +6,7 @@ import { EnvConfig } from '../../config/env.config';
 export class MinioService {
   private readonly minioClient: Client;
 
-  constructor(private envConfig: EnvConfig) {
+  constructor(private readonly envConfig: EnvConfig) {
     this.minioClient = new Client({
       endPoint: this.envConfig.get('MINIO_ENDPOINT') || 'localhost',
       port: this.envConfig.getNumber('MINIO_PORT') || 9000,
